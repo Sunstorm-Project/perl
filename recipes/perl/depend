@@ -1,0 +1,5 @@
+P SSTlsolc      Solaris compatibility API used by interpreter and XS
+P SSTzlib       Compression library
+P SSTbz2        Block-sorting compression library
+P SSTgcc        Native compiler for installed CORE/XS development
+H hint:perl-hints
