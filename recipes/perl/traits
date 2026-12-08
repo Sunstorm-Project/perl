@@ -1,0 +1,24 @@
+# Package traits — perl
+# Interpreter; regex engine has hot loops, manages its own threads.
+# Large binary — code layout matters.  Aliasing-unfriendly codebase.
+# strict_fp because Perl math semantics must be preserved.
+#
+# perl is at level 5+ in the DAG, well after gzip lands at level 1, so
+# we can use the more efficient gzip compression for the .pkg artifact.
+compression=gz
+
+workload_profileable=yes
+loop_heavy=yes
+threads_self_managed=yes
+alias_clean=no
+alignment_clean=no
+strict_fp=yes
+mp_candidate=no
+large_locality_sensitive=yes
+vis_beneficial=no
+# perl's `make install` doesn't use the standard include/ or share/
+# layouts for headers (lib/perl5/<ver>/<arch>/CORE/) or data (pod/),
+# so headers/data tokens don't apply.  man pages are shipped via
+# -Dman1dir / -Dman3dir forced in Stage 1 Configure (build.sh) so
+# the pkg-verify man matcher can find them under ${PREFIX}/man/manN.
+expected_outputs=binary,library,man

@@ -1,0 +1,10 @@
+P SSTlsolc      POSIX compatibility library
+P SSTzlib       Compression library
+P SSTbz2        Block-sorting file compressor
+P SSTgcc        Native SPARC gcc — required at runtime; perl-hints also needs
+                # gcc on the VM (via snapshot:has-gcc) to run Configure.
+
+# perl-hints generates solaris7-sparc-hints.sh by running Configure on a
+# Solaris VM that has SST gcc installed.  The cross-compile build_perl()
+# function pulls this hint from OCI by its dag-derived cache_ref.
+H hint:perl-hints
