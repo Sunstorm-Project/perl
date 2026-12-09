@@ -16,6 +16,7 @@ build_perl() {
     [ -s "$hints" ] && [ -s "$provenance" ] || { log 'FATAL: exact-version target configuration and provenance required'; return 1; }
     python3 "$helper" validate --config "$hints" --provenance "$provenance" \
         --version "$VERSION" --source-sha256 "$SHA256" --compiler "$CC" || return 1
+    ensure_deps perl || return 1
     download "$URL" "$archive"
     verify_sha256 "$archive" "$SHA256" || return 1
     [ ! -e "$target" ] && [ ! -e "$dest" ] || {
