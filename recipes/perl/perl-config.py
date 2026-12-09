@@ -66,7 +66,7 @@ NATIVE_TOOL_BINDINGS={
  'hostgenerate':'','hostosname':'solaris','usecrosscompile':'undef',
  'targetarch':'','targethost':'','targetport':'','targetuser':'',
  'targetdir':'','targetenv':'','targetrun':'','targetto':'','targetfrom':'',
- 'targetmkdir':'','run':'','to':'','from':'','sysroot':'',
+ 'targetmkdir':'','run':'','to':'','from':'','sysroot':'','lns':'/usr/bin/ln -s',
 
 }
 def native_flags(value,sysroots,shadows):
@@ -116,6 +116,10 @@ def cross_bind(values,args):
             if not tool:raise ValueError("missing host generator tool: "+name)
             result[name]=tool
     if "full_sed" in result:result["full_sed"]=shutil.which("sed")
+    if "lns" in result:
+        host_ln=shutil.which("ln")
+        if not host_ln:raise ValueError("missing host generator tool: ln")
+        result["lns"]=shlex.join((host_ln,"-s"))
     result.update(usecrosscompile='define',hostperl=str(Path(args.host)/'miniperl'),
         hostgenerate=str(Path(args.host)/'generate_uudmap'),hostosname='linux',
         cc=args.cc,ld=args.cc,ar=args.ar,full_ar=args.ar,ranlib=args.ranlib,nm=args.nm,
